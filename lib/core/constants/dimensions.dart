@@ -18,6 +18,7 @@ const double dimen88 = 88;
 const double dimen96 = 96;
 const double dimen100 = 100;
 const double dimen120 = 120;
+const double dimen128 = 128;
 const double dimen152 = 152;
 const double dimen160 = 160;
 const double dimen176 = 176;

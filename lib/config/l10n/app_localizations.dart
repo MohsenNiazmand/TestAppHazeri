@@ -105,6 +105,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'is required'**
   String get isRequired;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// No description provided for @liveEvents0.
+  ///
+  /// In en, this message translates to:
+  /// **'Live Events'**
+  String get liveEvents0;
+
+  /// No description provided for @english.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get english;
+
+  /// No description provided for @april2026.
+  ///
+  /// In en, this message translates to:
+  /// **'April 2026'**
+  String get april2026;
+
+  /// No description provided for @showMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show More'**
+  String get showMore;
+
+  /// No description provided for @featuredRestaurants.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured Restaurants'**
+  String get featuredRestaurants;
+
+  /// No description provided for @kfc.
+  ///
+  /// In en, this message translates to:
+  /// **'KFC'**
+  String get kfc;
+
+  /// No description provided for @mcDonalds.
+  ///
+  /// In en, this message translates to:
+  /// **'McDonald\'s'**
+  String get mcDonalds;
+
+  /// No description provided for @burgerKing.
+  ///
+  /// In en, this message translates to:
+  /// **'Burger king'**
+  String get burgerKing;
+
+  /// No description provided for @domino.
+  ///
+  /// In en, this message translates to:
+  /// **'Domino'**
+  String get domino;
+
+  /// No description provided for @seeAllRestaurants.
+  ///
+  /// In en, this message translates to:
+  /// **'See all restaurants'**
+  String get seeAllRestaurants;
+
+  /// No description provided for @boxMaster.
+  ///
+  /// In en, this message translates to:
+  /// **'Box Master'**
+  String get boxMaster;
+
+  /// No description provided for @chicken.
+  ///
+  /// In en, this message translates to:
+  /// **'chicken'**
+  String get chicken;
+
+  /// No description provided for @burger.
+  ///
+  /// In en, this message translates to:
+  /// **'Burger'**
+  String get burger;
+
+  /// No description provided for @drinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Drinks'**
+  String get drinks;
+
+  /// No description provided for @sides.
+  ///
+  /// In en, this message translates to:
+  /// **'Sides'**
+  String get sides;
+
+  /// No description provided for @offer.
+  ///
+  /// In en, this message translates to:
+  /// **'offer'**
+  String get offer;
+
+  /// No description provided for @tendersCombo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tenders Combo'**
+  String get tendersCombo;
+
+  /// No description provided for @add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
+
+  /// No description provided for @upcomingEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming Events'**
+  String get upcomingEvents;
 }
 
 class _AppLocalizationsDelegate

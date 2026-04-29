@@ -7,16 +7,19 @@ class Gap extends StatelessWidget {
     super.key,
   });
 
+  factory Gap.v56({Key? key}) => Gap._internal(key: key, height: 56);
   factory Gap.v48({Key? key}) => Gap._internal(key: key, height: 48);
   factory Gap.v40({Key? key}) => Gap._internal(key: key, height: 40);
   factory Gap.v32({Key? key}) => Gap._internal(key: key, height: 32);
   factory Gap.v24({Key? key}) => Gap._internal(key: key, height: 24);
+  factory Gap.v20({Key? key}) => Gap._internal(key: key, height: 20);
   factory Gap.v16({Key? key}) => Gap._internal(key: key, height: 16);
   factory Gap.v12({Key? key}) => Gap._internal(key: key, height: 12);
   factory Gap.v8({Key? key}) => Gap._internal(key: key, height: 8);
   factory Gap.v6({Key? key}) => Gap._internal(key: key, height: 6);
   factory Gap.v4({Key? key}) => Gap._internal(key: key, height: 4);
 
+  factory Gap.h40({Key? key}) => Gap._internal(key: key, width: 40);
   factory Gap.h32({Key? key}) => Gap._internal(key: key, width: 32);
   factory Gap.h24({Key? key}) => Gap._internal(key: key, width: 24);
   factory Gap.h16({Key? key}) => Gap._internal(key: key, width: 16);

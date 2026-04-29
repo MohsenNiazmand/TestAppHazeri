@@ -1,5 +1,24 @@
 {
   "home": "Home",
-  "isRequired": "is required"
-
+  "isRequired": "is required",
+  "search":"Search",
+  "liveEvents0":"Live Events",
+  "english":"English",
+  "april2026":"April 2026",
+  "showMore":"Show More",
+  "featuredRestaurants":"Featured Restaurants",
+  "kfc":"KFC",
+  "mcDonalds":"McDonald's",
+  "burgerKing":"Burger king",
+  "domino":"Domino",
+  "seeAllRestaurants":"See all restaurants",
+  "boxMaster":"Box Master",
+  "chicken":"chicken",
+  "burger":"Burger",
+  "drinks":"Drinks",
+  "sides":"Sides",
+  "offer":"offer",
+  "tendersCombo":"Tenders Combo",
+  "add":"Add",
+  "upcomingEvents":"Upcoming Events"
 }

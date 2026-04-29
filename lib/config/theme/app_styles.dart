@@ -56,6 +56,15 @@ class AppStyles {
     );
   }
 
+  TextStyle styleText_16_400() {
+    return const TextStyle(
+      fontWeight: FontWeight.w400,
+      fontSize: 16,
+      color: cTextRestaurant,
+      fontFamily: 'dana',
+    );
+  }
+
   TextStyle styleText_14_500() {
     return const TextStyle(
       fontWeight: FontWeight.w500,
