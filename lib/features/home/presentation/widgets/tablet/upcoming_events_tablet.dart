@@ -6,8 +6,8 @@ import 'package:test_app/core/constants/assets.dart';
 import 'package:test_app/core/constants/dimensions.dart';
 import 'package:test_app/shared/presentation/widgets/primary_gap.dart';
 
-class UpcomingEvents extends HookConsumerWidget {
-  const UpcomingEvents({super.key});
+class UpcomingEventsTablet extends HookConsumerWidget {
+  const UpcomingEventsTablet({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

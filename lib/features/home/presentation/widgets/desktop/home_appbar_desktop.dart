@@ -12,28 +12,25 @@ import 'package:test_app/shared/domain/enums/enums.dart';
 import 'package:test_app/shared/presentation/widgets/custom_search_field.dart';
 import 'package:test_app/shared/presentation/widgets/primary_gap.dart';
 
-class HomeAppbar extends HookConsumerWidget {
-  const HomeAppbar({super.key});
+class HomeAppbarDesktop extends HookConsumerWidget {
+  const HomeAppbarDesktop({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final deviceType = context.deviceType;
     return Container(
       width: MediaQuery.sizeOf(context).width,
       height: dimen128,
       color: cPrimary,
       padding: EdgeInsets.fromLTRB(
         dimen72,
-        (deviceType == DeviceTypeEnum.desktop) ? dimen56 : dimen20,
+         dimen56,
         dimen72,
         dimen20,
       ),
 
       child: Column(
         children: [
-          if (deviceType != DeviceTypeEnum.desktop)
-            buildLanguageAndDate(context),
-          if (deviceType != DeviceTypeEnum.desktop) Gap.v6(),
+
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -41,10 +38,9 @@ class HomeAppbar extends HookConsumerWidget {
                 children: [
                   SvgPicture.asset(Assets.appIcon),
                   Gap.h8(),
-                  const CustomSearchField(),
+                  const CustomSearchField(width: dimen512,),
                 ],
               ),
-              if (deviceType == DeviceTypeEnum.desktop)
                 buildLanguageAndDate(context),
             ],
           ),

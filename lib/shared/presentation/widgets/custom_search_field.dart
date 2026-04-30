@@ -6,22 +6,20 @@ import 'package:test_app/config/theme/app_styles.dart';
 import 'package:test_app/core/constants/assets.dart';
 import 'package:test_app/core/constants/colors.dart';
 import 'package:test_app/core/constants/dimensions.dart';
-import 'package:test_app/core/extensions/device_type_extension.dart';
-import 'package:test_app/shared/domain/enums/enums.dart';
 
 class CustomSearchField extends HookConsumerWidget {
   final TextEditingController? controller;
   final Function(String)? onChanged;
 
-  const CustomSearchField({super.key, this.controller, this.onChanged});
+  const CustomSearchField({super.key, this.controller, this.onChanged,required this.width});
+  final double width;
 
   @override
   Widget build(BuildContext context,WidgetRef ref) {
-    final deviceType=context.deviceType;
 
     return Container(
       height: dimen48,
-      width:(deviceType==DeviceTypeEnum.mobile) ? dimen248 :(deviceType==DeviceTypeEnum.tablet) ? dimen362 : dimen512,
+      width:width,
       decoration: BoxDecoration(
         color: cPrimaryDark,
         borderRadius: BorderRadius.circular(dimen40),

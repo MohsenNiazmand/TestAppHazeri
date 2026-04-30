@@ -13,10 +13,10 @@ import 'package:test_app/features/home/presentation/widgets/see_all_restaurants.
 import 'package:test_app/shared/presentation/widgets/primary_gap.dart';
 import 'package:test_app/shared/presentation/widgets/primary_rectangle.dart';
 
-import 'menu_item.dart';
+import '../menu_item.dart';
 
-class FeaturedRestaurants extends HookConsumerWidget {
-  const FeaturedRestaurants({super.key});
+class FeaturedRestaurantsDesktop extends HookConsumerWidget {
+  const FeaturedRestaurantsDesktop({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
