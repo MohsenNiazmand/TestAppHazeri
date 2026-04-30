@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:test_app/config/l10n/app_localization_helper.dart';
 import 'package:test_app/config/theme/app_styles.dart';
-import 'package:test_app/core/constants/assets.dart';
 import 'package:test_app/core/constants/colors.dart';
 import 'package:test_app/core/constants/dimensions.dart';
 import 'package:test_app/features/home/data/models/food.dart';
@@ -13,64 +11,27 @@ import 'package:test_app/features/home/presentation/widgets/see_all_restaurants.
 import 'package:test_app/shared/presentation/widgets/primary_gap.dart';
 import 'package:test_app/shared/presentation/widgets/primary_rectangle.dart';
 
-import '../menu_item.dart';
+import 'package:test_app/features/home/presentation/widgets/menu_item.dart';
 
 class FeaturedRestaurantsDesktop extends HookConsumerWidget {
-  const FeaturedRestaurantsDesktop({super.key});
+  const FeaturedRestaurantsDesktop(
+    this.restaurantsMap,
+    this.menuMap,
+    this.foods,
+    this.selectedRestaurant,
+    this.selectedMenu, {
+    super.key,
+  });
+
+  final Map restaurantsMap;
+  final Map menuMap;
+  final List<Food> foods;
+  final ValueNotifier<String> selectedRestaurant;
+
+  final ValueNotifier<String> selectedMenu;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final restaurantsMap = {
-      context.tr.kfc: Assets.kfc,
-      context.tr.mcDonalds: Assets.mcDonalds,
-      context.tr.burgerKing: Assets.burgerKing,
-      context.tr.domino: Assets.domino,
-    };
-    final selectedRestaurant = useState(context.tr.kfc);
-
-    final menuMap = {
-      context.tr.boxMaster: Assets.boxMaster,
-      context.tr.chicken: Assets.chicken,
-      context.tr.burger: Assets.burger,
-      context.tr.drinks: Assets.drinks,
-      context.tr.sides: Assets.sides,
-    };
-    final selectedMenu = useState(context.tr.boxMaster);
-
-    final foods = [
-      Food(
-        name: context.tr.tendersCombo,
-        price: '2.800',
-        asset: Assets.tendersCombo1,
-        offer: '30% offer',
-        priceOf: '2.200',
-      ),
-      Food(
-        name: context.tr.tendersCombo,
-        price: '1.200',
-        asset: Assets.tendersCombo2,
-      ),
-      Food(
-        name: context.tr.tendersCombo,
-        price: '1.800',
-        asset: Assets.tendersCombo1,
-        offer: '30% offer',
-        priceOf: '1.200',
-      ),
-      Food(
-        name: context.tr.tendersCombo,
-        price: '3.100',
-        asset: Assets.tendersCombo4,
-      ),
-      Food(
-        name: context.tr.tendersCombo,
-        price: '1.100',
-        asset: Assets.tendersCombo5,
-        offer: '30% offer',
-        priceOf: '1.000',
-      ),
-    ];
-
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: dimen72),
       child: Column(

@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:test_app/config/l10n/app_localization_helper.dart';
 import 'package:test_app/config/theme/app_styles.dart';
@@ -11,28 +14,60 @@ class UpcomingEventsTablet extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final scrollController = useScrollController();
+
+    useEffect(() {
+      final timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+        if (scrollController.hasClients) {
+          double maxExtent = scrollController.position.maxScrollExtent;
+          double currentOffset = scrollController.offset;
+
+          if (currentOffset >= maxExtent) {
+            scrollController.animateTo(
+              0,
+              duration: const Duration(milliseconds: 500),
+              curve: Curves.easeOut,
+            );
+          } else {
+            scrollController.animateTo(
+              maxExtent,
+              duration: const Duration(seconds: 4),
+              curve: Curves.linear,
+            );
+          }
+        }
+      });
+
+      return timer.cancel;
+    }, [scrollController]);
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: dimen72),
+      padding: const EdgeInsets.symmetric(horizontal: dimen56),
       child: Column(
         children: [
-          Gap.v56(),
+          Gap.v16(),
           Row(
             children: [
               Text(
                 context.tr.upcomingEvents,
-                style: AppStyles().styleText_36_700(),
+                style: AppStyles().styleText_24_500().copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ],
           ),
-          Row(
-            children: [
-              Image.asset(Assets.event1),
-              Gap.h12(),
-              Image.asset(Assets.event2),
-            ],
+          Gap.v4(),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            controller: scrollController,
+            child: Row(
+              children: [
+                Image.asset(Assets.event1),
+                Gap.h12(),
+                Image.asset(Assets.event2),
+              ],
+            ),
           ),
           Gap.v56(),
-
         ],
       ),
     );

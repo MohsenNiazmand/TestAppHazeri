@@ -12,33 +12,20 @@ import 'package:test_app/shared/presentation/widgets/primary_gap.dart';
 import 'package:test_app/shared/presentation/widgets/primary_rectangle.dart';
 
 class HomeTopBannersDesktop extends HookConsumerWidget {
-  const HomeTopBannersDesktop({super.key});
+  const HomeTopBannersDesktop(
+    this.banners,
+    this.currentPage,
+    this.bannerController, {
+    super.key,
+  });
+
+  final List<String> banners;
+  final ValueNotifier<int> currentPage;
+  final PageController bannerController;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final bannerController = usePageController();
-
-    final currentPage = useState(0);
-
-    final banners = [
-      Assets.banner1,
-      Assets.banner2,
-      Assets.banner3,
-      Assets.banner4,
-
-      Assets.banner2,
-      Assets.banner4,
-      Assets.banner3,
-      Assets.banner1,
-
-      Assets.banner3,
-      Assets.banner1,
-      Assets.banner2,
-      Assets.banner4,
-    ];
-
     int itemsPerPage = 4;
-
 
     final totalPages = (banners.length / itemsPerPage).ceil();
 

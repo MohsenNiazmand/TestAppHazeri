@@ -7,8 +7,6 @@ import 'package:test_app/config/theme/app_styles.dart';
 import 'package:test_app/core/constants/assets.dart';
 import 'package:test_app/core/constants/colors.dart';
 import 'package:test_app/core/constants/dimensions.dart';
-import 'package:test_app/core/extensions/device_type_extension.dart';
-import 'package:test_app/shared/domain/enums/enums.dart';
 import 'package:test_app/shared/presentation/widgets/custom_search_field.dart';
 import 'package:test_app/shared/presentation/widgets/primary_gap.dart';
 
@@ -21,16 +19,10 @@ class HomeAppbarDesktop extends HookConsumerWidget {
       width: MediaQuery.sizeOf(context).width,
       height: dimen128,
       color: cPrimary,
-      padding: EdgeInsets.fromLTRB(
-        dimen72,
-         dimen56,
-        dimen72,
-        dimen20,
-      ),
+      padding: const EdgeInsets.fromLTRB(dimen72, dimen56, dimen72, dimen20),
 
       child: Column(
         children: [
-
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -38,10 +30,10 @@ class HomeAppbarDesktop extends HookConsumerWidget {
                 children: [
                   SvgPicture.asset(Assets.appIcon),
                   Gap.h8(),
-                  const CustomSearchField(width: dimen512,),
+                  const CustomSearchField(width: dimen512),
                 ],
               ),
-                buildLanguageAndDate(context),
+              buildLanguageAndDate(context),
             ],
           ),
         ],

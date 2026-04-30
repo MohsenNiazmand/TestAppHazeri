@@ -31,7 +31,7 @@ class UpcomingEventsMobile extends HookConsumerWidget {
           } else {
             scrollController.animateTo(
               maxExtent,
-              duration: const Duration(seconds: 5),
+              duration: const Duration(seconds: 4),
               curve: Curves.linear,
             );
           }

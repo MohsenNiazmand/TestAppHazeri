@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:test_app/config/l10n/app_localization_helper.dart';
@@ -8,40 +7,25 @@ import 'package:test_app/config/theme/app_styles.dart';
 import 'package:test_app/core/constants/assets.dart';
 import 'package:test_app/core/constants/colors.dart';
 import 'package:test_app/core/constants/dimensions.dart';
-import 'package:test_app/core/extensions/device_type_extension.dart';
-import 'package:test_app/shared/domain/enums/enums.dart';
 import 'package:test_app/shared/presentation/widgets/primary_circle.dart';
 import 'package:test_app/shared/presentation/widgets/primary_gap.dart';
 import 'package:test_app/shared/presentation/widgets/primary_rectangle.dart';
 
 class HomeTopBannersMobile extends HookConsumerWidget {
-  const HomeTopBannersMobile({super.key});
+  const HomeTopBannersMobile(
+    this.banners,
+    this.currentPage,
+    this.bannerController, {
+    super.key,
+  });
+
+  final List<String> banners;
+  final ValueNotifier<int> currentPage;
+  final PageController bannerController;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final bannerController = usePageController();
-
-    final currentPage = useState(0);
-
-    final banners = [
-      Assets.banner1,
-      Assets.banner2,
-      Assets.banner3,
-      Assets.banner4,
-
-      Assets.banner2,
-      Assets.banner4,
-      Assets.banner3,
-      Assets.banner1,
-
-      Assets.banner3,
-      Assets.banner1,
-      Assets.banner2,
-      Assets.banner4,
-    ];
-
-    int itemsPerPage=2;
-
+    int itemsPerPage = 2;
 
     final totalPages = (banners.length / itemsPerPage).ceil();
 
@@ -63,7 +47,7 @@ class HomeTopBannersMobile extends HookConsumerWidget {
       children: [
         SizedBox(
           width: MediaQuery.sizeOf(context).width,
-          height: MediaQuery.sizeOf(context).height/4,
+          height: MediaQuery.sizeOf(context).height / 4,
           child: Image.asset(Assets.topBackground, fit: BoxFit.cover),
         ),
         Padding(

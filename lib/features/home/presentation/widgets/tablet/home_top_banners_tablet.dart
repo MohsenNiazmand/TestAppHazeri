@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:test_app/config/l10n/app_localization_helper.dart';
@@ -8,40 +7,25 @@ import 'package:test_app/config/theme/app_styles.dart';
 import 'package:test_app/core/constants/assets.dart';
 import 'package:test_app/core/constants/colors.dart';
 import 'package:test_app/core/constants/dimensions.dart';
-import 'package:test_app/core/extensions/device_type_extension.dart';
-import 'package:test_app/shared/domain/enums/enums.dart';
 import 'package:test_app/shared/presentation/widgets/primary_circle.dart';
 import 'package:test_app/shared/presentation/widgets/primary_gap.dart';
 import 'package:test_app/shared/presentation/widgets/primary_rectangle.dart';
 
 class HomeTopBannersTablet extends HookConsumerWidget {
-  const HomeTopBannersTablet({super.key});
+  const HomeTopBannersTablet(
+    this.banners,
+    this.currentPage,
+    this.bannerController, {
+    super.key,
+  });
+
+  final List<String> banners;
+  final ValueNotifier<int> currentPage;
+  final PageController bannerController;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final bannerController = usePageController();
-
-    final currentPage = useState(0);
-
-    final banners = [
-      Assets.banner1,
-      Assets.banner2,
-      Assets.banner3,
-      Assets.banner4,
-
-      Assets.banner2,
-      Assets.banner4,
-      Assets.banner3,
-      Assets.banner1,
-
-      Assets.banner3,
-      Assets.banner1,
-      Assets.banner2,
-      Assets.banner4,
-    ];
-
     int itemsPerPage = 3;
-
 
     final totalPages = (banners.length / itemsPerPage).ceil();
 
@@ -63,10 +47,11 @@ class HomeTopBannersTablet extends HookConsumerWidget {
       children: [
         SizedBox(
           width: MediaQuery.sizeOf(context).width,
+          height: MediaQuery.sizeOf(context).height / 4,
           child: Image.asset(Assets.topBackground, fit: BoxFit.cover),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(dimen72, dimen64, dimen72, 0),
+          padding: const EdgeInsets.fromLTRB(dimen56, dimen24, dimen56, 0),
           child: Column(
             children: [
               // Header Row (Live Events + Date)
@@ -92,19 +77,19 @@ class HomeTopBannersTablet extends HookConsumerWidget {
                         children: [
                           PrimaryRectangle(
                             color: cWhite,
-                            width: dimen48,
-                            height: dimen48,
-                            radius: dimen12,
+                            width: dimen32,
+                            height: dimen32,
+                            radius: dimen4,
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text(
                                   '21',
-                                  style: AppStyles().styleText_16_600(),
+                                  style: AppStyles().styleText_11_500(),
                                 ),
                                 Text(
                                   'Today',
-                                  style: AppStyles().styleText_11_500().apply(
+                                  style: AppStyles().styleText_10_700().apply(
                                     color: cPrimary,
                                   ),
                                 ),
@@ -114,7 +99,9 @@ class HomeTopBannersTablet extends HookConsumerWidget {
                           Gap.h8(),
                           Text(
                             context.tr.april2026,
-                            style: AppStyles().styleText_36_700(),
+                            style: AppStyles().styleText_24_500().copyWith(
+                              fontSize: 28,
+                            ),
                           ),
                         ],
                       ),
@@ -132,7 +119,7 @@ class HomeTopBannersTablet extends HookConsumerWidget {
               Gap.v20(),
 
               SizedBox(
-                height: 375,
+                height: 260,
                 child: PageView.builder(
                   controller: bannerController,
                   itemCount: totalPages,
@@ -150,7 +137,7 @@ class HomeTopBannersTablet extends HookConsumerWidget {
                         return Expanded(
                           child: Padding(
                             padding: const EdgeInsets.symmetric(
-                              horizontal: dimen12,
+                              horizontal: dimen8,
                             ),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(dimen16),
@@ -163,7 +150,7 @@ class HomeTopBannersTablet extends HookConsumerWidget {
                   },
                 ),
               ),
-              Gap.v24(),
+              Gap.v20(),
 
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -181,7 +168,7 @@ class HomeTopBannersTablet extends HookConsumerWidget {
                   );
                 }),
               ),
-              Gap.v40(),
+              Gap.v4(),
             ],
           ),
         ),

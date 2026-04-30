@@ -7,8 +7,6 @@ import 'package:test_app/config/theme/app_styles.dart';
 import 'package:test_app/core/constants/assets.dart';
 import 'package:test_app/core/constants/colors.dart';
 import 'package:test_app/core/constants/dimensions.dart';
-import 'package:test_app/core/extensions/device_type_extension.dart';
-import 'package:test_app/shared/domain/enums/enums.dart';
 import 'package:test_app/shared/presentation/widgets/custom_search_field.dart';
 import 'package:test_app/shared/presentation/widgets/primary_gap.dart';
 
@@ -17,36 +15,30 @@ class HomeAppbarTablet extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final deviceType = context.deviceType;
     return Container(
       width: MediaQuery.sizeOf(context).width,
       height: dimen128,
       color: cPrimary,
-      padding: EdgeInsets.fromLTRB(
-        dimen72,
-        (deviceType == DeviceTypeEnum.desktop) ? dimen56 : dimen20,
-        dimen72,
-        dimen20,
+      padding: const EdgeInsets.symmetric(
+        horizontal: dimen56,
+        vertical: dimen20,
       ),
 
       child: Column(
         children: [
-          if (deviceType != DeviceTypeEnum.desktop)
-            buildLanguageAndDate(context),
-          if (deviceType != DeviceTypeEnum.desktop) Gap.v6(),
+          buildLanguageAndDate(context),
+          Gap.v6(),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Row(
                 children: [
                   SvgPicture.asset(Assets.appIcon),
-                  Gap.h8(),
-                  const CustomSearchField(width: dimen362,),
-
+                  Gap.h4(),
+                  CustomSearchField(
+                    width: MediaQuery.sizeOf(context).width - 200,
+                  ),
                 ],
               ),
-              if (deviceType == DeviceTypeEnum.desktop)
-                buildLanguageAndDate(context),
             ],
           ),
         ],
@@ -56,14 +48,18 @@ class HomeAppbarTablet extends HookConsumerWidget {
 
   Row buildLanguageAndDate(BuildContext context) {
     return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        SvgPicture.asset(Assets.language),
-        Gap.h8(),
-        Text(
-          context.tr.english,
-          style: AppStyles().styleText_24_400().apply(color: cWhite),
+        Row(
+          children: [
+            SvgPicture.asset(Assets.language),
+            Gap.h8(),
+            Text(
+              context.tr.english,
+              style: AppStyles().styleText_24_400().apply(color: cWhite),
+            ),
+          ],
         ),
-        Gap.h40(),
 
         Text(
           context.tr.april2026,
